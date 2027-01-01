@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.argusfa/argusfa",
   "title": "ArgusFA — Cited Financial Facts MCP Server",
-  "description": "Cited, point-in-time US financial facts for AI agents over Streamable HTTP and OAuth 2.1: SEC EDGAR 10-K/10-Q/8-K EX-99.1 filings, XBRL statements, Form 13F holdings, Congressional PTR dollar ranges, and US official macro series. Facts, never investment advice.",
+  "description": "Cited SEC EDGAR financials, 10-K/8-K EX-99.1, 13F, Congressional PTRs & US macro via MCP.",
   "version": "2.3.0",
   "websiteUrl": "https://www.argusfa.com/",
   "repository": {
