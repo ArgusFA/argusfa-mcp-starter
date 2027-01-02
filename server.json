@@ -3,7 +3,7 @@
   "name": "com.argusfa/argusfa",
   "title": "ArgusFA — Cited Financial Facts MCP Server",
   "description": "Cited SEC EDGAR financials, 10-K/8-K EX-99.1, 13F, Congressional PTRs & US macro via MCP.",
-  "version": "2.3.0",
+  "version": "2.3.2",
   "websiteUrl": "https://www.argusfa.com/",
   "repository": {
     "url": "https://github.com/argusfa/argusfa-mcp-starter",

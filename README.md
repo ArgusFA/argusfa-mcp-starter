@@ -2,11 +2,12 @@
 
 **Every number, with its SEC filing, accession number, and period.**
 
-ArgusFA (`https://mcp.argusfa.com/mcp`) is a hosted, read-first remote MCP server and standalone Go CLI (`argusfa`) built for AI agents and individual investors who need verifiable, point-in-time US financial facts instead of ungrounded estimates.
+ArgusFA (`https://mcp.argusfa.com/mcp`) is a hosted, read-first remote Model Context Protocol (MCP) server and standalone Go CLI (`argusfa`) built for AI agents and individual investors who need verifiable, point-in-time US financial facts instead of ungrounded estimates.
 
 - **Website & Live Fact Pages:** [https://www.argusfa.com/](https://www.argusfa.com/)
-- **Remote MCP Endpoint (Streamable HTTP + OAuth 2.1):** `https://mcp.argusfa.com/mcp`
+- **Remote MCP Endpoint (Streamable HTTP + OAuth 2.1):** `https://mcp.argusfa.com/mcp` (`serverInfo.name`: `argusfa`)
 - **Official MCP Registry ID:** `com.argusfa/argusfa`
+- **Public GitHub Starter Repository:** [https://github.com/argusfa/argusfa-mcp-starter](https://github.com/argusfa/argusfa-mcp-starter)
 - **Developer Documentation:** [https://www.argusfa.com/docs/](https://www.argusfa.com/docs/)
 - **Operator:** ArgusFA, LLC ([hello@argusfa.com](mailto:hello@argusfa.com))
 
@@ -18,11 +19,11 @@ ArgusFA (`https://mcp.argusfa.com/mcp`) is a hosted, read-first remote MCP serve
 
 General-purpose chatbots frequently hallucinate revenue figures, confuse fiscal years, or omit filing dates. ArgusFA addresses the core workflows developers and AI assistants search for:
 
-- **SEC EDGAR MCP Server & XBRL Financials (`get_financials`, `get_overview`, `what_changed`):** Standardized annual and quarterly income, balance sheet, cash flow, and derived metrics from XBRL periodic reports (`10-K`, `10-Q`, `20-F`, `40-F`), flagging restated values and citing exact SEC accession numbers (`0000320193-26-000026`).
+- **SEC EDGAR MCP Server & XBRL Financials (`get_financials`, `get_overview`, `what_changed`):** Standardized annual and quarterly income, balance sheet, cash flow, and derived US stock & US equity fundamentals from XBRL periodic reports (`10-K`, `10-Q`, `20-F`, `40-F`), flagging restated values and citing exact SEC accession numbers (`0000320193-26-000026`).
 - **Point-in-Time SEC Filings & Text Excerpts (`search_filings`, `get_sources`):** Search recent SEC filings and expand stable evidence references (`sources[].ref`) into publisher, form, filing date, and `sec.gov` index links. Filer text is returned strictly as untrusted data (`text_trust: "untrusted_source_text"`).
 - **Official SEC Form 8-K / EX-99.1 Company Press Releases (`get_news`, `get_events`):** Issuer-filed SEC Form 8-K Exhibit 99.1 press releases over a rolling 366-day window, alongside 8-K events, dividends, splits, insider Forms 3/4/5, and NYSE market closures.
 - **SEC Form 13F Holdings & Public Filer Disclosures (`get_ownership`):** Quarterly institutional 13F-HR / 13F-HR/A holdings (noting the 45-day post-quarter filing window), Schedules 13D/13G, and Forms 3/4/5. CUSIP identifiers are never returned.
-- **Congressional PTR Disclosures — Official Dollar Ranges Only (`get_ownership`):** U.S. House Clerk and U.S. Senate eFD periodic transaction reports (PTR) available across every plan tier, reporting **only official disclosed dollar ranges** — never exact dollar estimates, rankings, or copy-trading prompts.
+- **Congressional PTR Disclosures — Official Dollar Ranges Only (`get_ownership`):** Official STOCK Act periodic transaction reports (PTR) from the U.S. House Clerk and U.S. Senate eFD (`efdsearch.senate.gov`), available across every plan tier and reporting **only official disclosed dollar ranges** — never exact dollar estimates, rankings, or copy-trading prompts.
 - **US Official Macro & Market Coverage (`get_economic_data`, `get_quote`, `get_price_history`, `get_options`):** Official US economic series (BLS, BEA, EIA, US Treasury par yield curve, New York Fed), stock/ETF market bars and options end-of-day data, and CoinMarketCap UTC daily/hourly crypto closes for 24 listed pairs (`Data from CoinMarketCap.com`; never ranked).
 
 ---
@@ -207,6 +208,15 @@ Authenticated connections to `https://mcp.argusfa.com/mcp` expose up to **23 con
 | **Holdings** | `get_portfolio` | Value manually recorded holdings at latest EOD/UTC closes (no returns/scores) | `page` |
 | **Private Memory** | `remove_items` | Permanently delete watchlist members, notes, bookmarks, questions, alerts, or holdings | `kind`, `ids`, `symbols`, `list_name` |
 
+### Consumer MCP Resources (`argusfa://*`)
+
+Authenticated connections to `https://mcp.argusfa.com/mcp` (`serverInfo.name`: `argusfa`) expose five `argusfa://*` resource URIs (with legacy URI schemes retired):
+- `argusfa://me/context` — watchlists, alerts, notes, and preferences
+- `argusfa://me/inbox` — chronological watchlist and alert events
+- `argusfa://coverage` — covered symbols, data sources, and boundaries
+- `argusfa://guide/citations` — source citation and freshness rules
+- `argusfa://security/{symbol}` — cited security overview
+
 ---
 
 ## Standalone 5-Platform Go CLI (`argusfa`) & Agent Skills
@@ -248,14 +258,15 @@ argusfa --base-url https://api.argusfa.com entity-resolve --identifier-type tick
 
 ### Install Official Agent Skills (`argusfa` / `argusfa-multi-agent-workflow`)
 
-Coding agents can download and SHA-256-verify the official Skill packages directly from the ArgusFA API:
+Coding agents can download and SHA-256-verify the official Skill packages directly from the ArgusFA API (required environment variable: `ARGUSFA_BASE_URL`, defaulting to `https://api.argusfa.com`):
 
-- **Codex Skill:** `https://api.argusfa.com/v1/skills/codex/download` (metadata at `https://api.argusfa.com/v1/skills/codex`)
-- **Claude Code Skill:** `https://api.argusfa.com/v1/skills/claude-code/download` (metadata at `https://api.argusfa.com/v1/skills/claude-code`)
-- **Multi-Agent Workflow Skill:** `https://api.argusfa.com/v1/skills/multi-agent-workflow/download` (metadata at `https://api.argusfa.com/v1/skills/multi-agent-workflow`)
+- **Codex Skill (`argusfa/SKILL.md`):** `https://api.argusfa.com/v1/skills/codex/download` (metadata at `https://api.argusfa.com/v1/skills/codex`)
+- **Claude Code Skill (`argusfa/SKILL.md`):** `https://api.argusfa.com/v1/skills/claude-code/download` (metadata at `https://api.argusfa.com/v1/skills/claude-code`)
+- **Multi-Agent Workflow Skill (`argusfa-multi-agent-workflow/SKILL.md`):** `https://api.argusfa.com/v1/skills/multi-agent-workflow/download` (metadata at `https://api.argusfa.com/v1/skills/multi-agent-workflow`)
 
 ```bash
-curl -fsSL https://api.argusfa.com/v1/skills/codex/download -o SKILL.md
+mkdir -p argusfa
+curl -fsSL https://api.argusfa.com/v1/skills/codex/download -o argusfa/SKILL.md
 ```
 
 ---
